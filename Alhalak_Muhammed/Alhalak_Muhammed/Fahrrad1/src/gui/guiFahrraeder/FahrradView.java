@@ -1,5 +1,6 @@
 package gui.guiFahrraeder;
 
+import business.Fahrrad;
 import business.FahrradModel;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -59,7 +60,7 @@ public class FahrradView implements ObserverMuhammedAlhalak {
 		primaryStage.show();
 		this.initKomponenten();
 		this.initListener();
-		
+
 		this.fahrradModel.addObserverMuhammemdAlhalak(this);
 	}
 
@@ -210,17 +211,16 @@ public class FahrradView implements ObserverMuhammedAlhalak {
 				fahrradControl.leseAusDatei("txt");
 			}
 		});
-		mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
-			@Override
-			public void handle(ActionEvent e) {
-				fahrradControl.schreibeFahrraederInCsvDatei();
-			}
-		});
+		mnItmCsvExport.setOnAction(e -> fahrradControl.schreibeFahrraederInCsvDatei());
 	}
 
 	private void zeigeFahrraederAn() {
-		if (fahrradModel.getFahrrad() != null) {
-			txtAnzeige.setText(this.fahrradModel.getFahrrad().gibFahrradZurueck(' '));
+		if (fahrradModel.getFahrrads().size() > 0) {
+			String text = "";
+			for (Fahrrad fahrrad : this.fahrradModel.getFahrrads()) {
+				text = text + fahrrad.gibFahrradZurueck(' ') + "\n";
+			}
+			txtAnzeige.setText(text);
 		} else {
 			zeigeInformationsfensterAn("Bisher wurde kein Fahrrad aufgenommen!");
 		}

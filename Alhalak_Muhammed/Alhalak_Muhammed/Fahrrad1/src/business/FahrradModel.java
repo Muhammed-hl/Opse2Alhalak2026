@@ -3,6 +3,7 @@ package business;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Vector;
 
 import fileCreatorsAlhalak.ReaderConcreteCreatorAlhalak_AB;
@@ -12,7 +13,10 @@ import ownUtil.ObservableMuhammedAlhalak;
 import ownUtil.ObserverMuhammedAlhalak;
 
 public class FahrradModel implements ObservableMuhammedAlhalak {
-	private Fahrrad fahrrad;
+	private ArrayList<Fahrrad> fahrrads = new ArrayList<>();
+	public ArrayList<Fahrrad> getFahrrads() {
+		return fahrrads;
+	}
 
 	private Vector<ObserverMuhammedAlhalak> observers = new Vector<ObserverMuhammedAlhalak>();
 
@@ -27,12 +31,9 @@ public class FahrradModel implements ObservableMuhammedAlhalak {
 
 	private FahrradModel() {}
 
-	public Fahrrad getFahrrad() {
-		return fahrrad;
-	}
 
-	public void setFahrrad(Fahrrad fahrrad) {
-		this.fahrrad = fahrrad;
+	public void addFahrrad(Fahrrad fahrrad) {
+		this.fahrrads.add(fahrrad);
 		this.notifyObserversMuhammedAlhalak();
 	}
 
@@ -41,7 +42,7 @@ public class FahrradModel implements ObservableMuhammedAlhalak {
 		ReaderProductAlhalak productAlhalak = creatorAlhalak.factoryMethod(typ);
 
 		String[] zeile = productAlhalak.leseAusDatei();
-		setFahrrad(new Fahrrad(zeile[0], zeile[1], zeile[2], zeile[3].charAt(0), zeile[4].split("_")));
+		addFahrrad(new Fahrrad(zeile[0], zeile[1], zeile[2], zeile[3].charAt(0), zeile[4].split("_")));
 
 		productAlhalak.schliesseDatei();
 
@@ -49,7 +50,9 @@ public class FahrradModel implements ObservableMuhammedAlhalak {
 
 	public void schreibeFahrraederInCsvDatei() throws IOException {
 		BufferedWriter aus = new BufferedWriter(new FileWriter("FahrraederAusgabe.csv", true));
-		aus.write(fahrrad.gibFahrradZurueck(';'));
+		for (Fahrrad fahrrad : fahrrads) {
+			aus.write(fahrrad.gibFahrradZurueck(';'));
+		}
 		aus.close();
 	}
 

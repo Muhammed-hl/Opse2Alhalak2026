@@ -59,7 +59,7 @@ public class FahrradControl {
 	    		fahrradView.getTxtDamenHerrenKinder().getText().charAt(0),
 	    		fahrradView.getTxtGroessen().getText().split(";"));
 	    		
-	    		fahrradModel.setFahrrad(fahrrad);
+	    		fahrradModel.addFahrrad(fahrrad);
 	    		
 	       	}
 	       	catch(Exception exc){
